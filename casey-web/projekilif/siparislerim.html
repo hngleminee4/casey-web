@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siparişlerim - Casey</title>
+    <link rel="icon" type="image/png" href="kiliflogo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .orders-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .order-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .order-number {
+            font-size: 1.2rem;
+            color: #947DAB;
+        }
+        .order-date {
+            color: #947DAB;
+        }
+        .order-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            background: #694293;
+            color: white;
+        }
+        .order-details {
+            margin-top: 1rem;
+        }
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+        }
+        .item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .item-info {
+            flex: 1;
+        }
+        .item-title {
+            font-size: 1.1rem;
+            color: white;
+            margin-bottom: 0.3rem;
+        }
+        .item-price {
+            color: #947DAB;
+        }
+        .order-total {
+            text-align: right;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 1.2rem;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html">casey</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Ana Sayfa</a></li>
+            <li><a href="urunler.html"><i class="fas fa-shopping-bag"></i> Ürünler</a></li>
+            <li id="ordersLink" style="display: none;"><a href="siparislerim.html"><i class="fas fa-shopping-cart"></i> Siparişlerim</a></li>
+            <li><a href="iletisim.html"><i class="fas fa-envelope"></i> İletişim</a></li>
+            <li id="cartLink" style="display: none;"><a href="sepet.html"><i class="fas fa-shopping-cart"></i> Sepetim</a></li>
+            <li id="loginLink"><a href="giris.html"><i class="fas fa-user"></i> Giriş Yap</a></li>
+            <li id="logoutLink" style="display: none;"><a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a></li>
+        </ul>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="orders-container">
+            <div id="orders-content" style="display: none;">
+                <!-- Örnek Sipariş 1 -->
+                <div class="order-card">
+                    <div class="order-header">
+                        <span class="order-number">Sipariş #1234</span>
+                        <span class="order-date">24 Mart 2024</span>
+                        <span class="order-status">Teslim Edildi</span>
+                    </div>
+                    <div class="order-details">
+                        <div class="order-item">
+                            <img src="14pro.png" alt="iPhone 14 Pro Kılıf" class="item-image">
+                            <div class="item-info">
+                                <h3 class="item-title">iPhone 14 Pro Silikon Kılıf</h3>
+                                <p class="item-price">199.99 TL</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-total">
+                        Toplam: 199.99 TL
+                    </div>
+                </div>
+
+                <!-- Örnek Sipariş 2 -->
+                <div class="order-card">
+                    <div class="order-header">
+                        <span class="order-number">Sipariş #1235</span>
+                        <span class="order-date">23 Mart 2024</span>
+                        <span class="order-status">Kargoda</span>
+                    </div>
+                    <div class="order-details">
+                        <div class="order-item">
+                            <img src="ultra.png" alt="Samsung S23 Ultra Kılıf" class="item-image">
+                            <div class="item-info">
+                                <h3 class="item-title">Samsung S23 Ultra Şeffaf Kılıf</h3>
+                                <p class="item-price">179.99 TL</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-total">
+                        Toplam: 179.99 TL
+                    </div>
+                </div>
+            </div>
+
+            <!-- Giriş yapmamış kullanıcılar için mesaj -->
+            <div id="login-message" style="text-align: center; padding: 2rem;">
+                <h2 style="color: white; margin-bottom: 1rem;">Siparişlerinizi görüntülemek için lütfen giriş yapın</h2>
+                <a href="giris.html" class="login-btn" style="display: inline-block; padding: 1rem 2rem; background: #947DAB; color: white; text-decoration: none; border-radius: 5px;">Giriş Yap</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        // Giriş durumunu kontrol et
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const ordersLink = document.getElementById('ordersLink');
+            const loginLink = document.getElementById('loginLink');
+            const ordersContent = document.getElementById('orders-content');
+            const loginMessage = document.getElementById('login-message');
+            
+            if (isLoggedIn) {
+                ordersLink.style.display = 'block';
+                loginLink.innerHTML = '<a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a>';
+                ordersContent.style.display = 'block';
+                loginMessage.style.display = 'none';
+            } else {
+                ordersLink.style.display = 'none';
+                loginLink.innerHTML = '<a href="giris.html"><i class="fas fa-user"></i> Giriş Yap</a>';
+                ordersContent.style.display = 'none';
+                loginMessage.style.display = 'block';
+            }
+        }
+
+        // Çıkış yapma fonksiyonu
+        function logout() {
+            localStorage.setItem('isLoggedIn', 'false');
+            checkLoginStatus();
+            alert('Başarıyla çıkış yapıldı.');
+            window.location.href = 'index.html';
+        }
+
+        // Sayfa yüklendiğinde giriş durumunu kontrol et
+        document.addEventListener('DOMContentLoaded', () => {
+            checkLoginStatus();
+            
+            // Giriş yapılmamışsa ana sayfaya yönlendir
+            if (localStorage.getItem('isLoggedIn') !== 'true') {
+                window.location.href = 'giris.html';
+            }
+        });
+    </script>
+</body>
+</html> 

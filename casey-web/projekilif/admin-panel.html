@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Paneli - Casey</title>
+    <link rel="icon" type="image/png" href="kiliflogo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .admin-title {
+            color: white;
+            font-size: 1.5rem;
+        }
+        .admin-logout {
+            background: #947DAB;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+        .admin-logout:hover {
+            background: #694293;
+        }
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .tab-button {
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .tab-button.active {
+            background: #947DAB;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .message-card, .order-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .message-header, .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .message-date, .order-date {
+            color: #947DAB;
+        }
+        .message-content, .order-details {
+            color: white;
+        }
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            background: #694293;
+            color: white;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .approve-btn {
+            background: #4CAF50;
+            color: white;
+        }
+        .reject-btn {
+            background: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html">casey</a>
+        </div>
+        <div class="admin-nav">
+            <span style="color: white; margin-right: 1rem;">
+                <i class="fas fa-user-shield"></i> Admin Paneli
+            </span>
+            <a href="giris.html" class="admin-logout">
+                <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="admin-container">
+            <div class="admin-header">
+                <h1 class="admin-title">Admin Paneli</h1>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="tab-button active" onclick="showAdminTab('messages')">
+                    <i class="fas fa-envelope"></i> Gelen Mesajlar
+                </button>
+                <button class="tab-button" onclick="showAdminTab('orders')">
+                    <i class="fas fa-shopping-cart"></i> Siparişler
+                </button>
+            </div>
+
+            <div id="messages" class="tab-content active">
+                <div class="message-card">
+                    <div class="message-header">
+                        <span class="message-date">24 Mart 2024</span>
+                        <span class="status-badge">Yeni</span>
+                    </div>
+                    <div class="message-content">
+                        <h3>Ahmet Yılmaz</h3>
+                        <p>E-posta: ahmet@email.com</p>
+                        <p>Konu: Ürün Bilgisi</p>
+                        <p>Mesaj: iPhone 14 Pro için kılıf stokları ne zaman güncellenecek?</p>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn approve-btn">Yanıtla</button>
+                        <button class="action-btn reject-btn">Sil</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="orders" class="tab-content">
+                <div class="order-card">
+                    <div class="order-header">
+                        <span class="order-date">23 Mart 2024</span>
+                        <span class="status-badge">Beklemede</span>
+                    </div>
+                    <div class="order-details">
+                        <h3>Sipariş #1234</h3>
+                        <p>Müşteri: Mehmet Demir</p>
+                        <p>Ürün: iPhone 14 Pro Silikon Kılıf</p>
+                        <p>Toplam: 199.99 TL</p>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn approve-btn">Onayla</button>
+                        <button class="action-btn reject-btn">İptal Et</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        function showAdminTab(tabName) {
+            // Tüm tabları gizle
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Seçilen tabı göster
+            document.getElementById(tabName).classList.add('active');
+            document.querySelector(`[onclick="showAdminTab('${tabName}')"]`).classList.add('active');
+        }
+    </script>
+</body>
+</html> 

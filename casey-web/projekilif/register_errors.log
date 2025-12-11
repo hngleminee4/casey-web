@@ -1,0 +1,39 @@
+[23-Apr-2025 21:06:11 Europe/Berlin] POST verileri: Array
+(
+    [full_name] => abc
+    [username] => abcd
+    [email] => abc@gmail.com
+    [password] => 123
+)
+
+[23-Apr-2025 21:06:11 Europe/Berlin] Form doğrulama hataları: Array
+(
+    [0] => Şifre en az 6 karakter olmalıdır
+)
+
+[23-Apr-2025 21:06:12 Europe/Berlin] POST verileri: Array
+(
+    [full_name] => abc
+    [username] => abcd
+    [email] => abc@gmail.com
+    [password] => 123
+)
+
+[23-Apr-2025 21:06:12 Europe/Berlin] Form doğrulama hataları: Array
+(
+    [0] => Şifre en az 6 karakter olmalıdır
+)
+
+[23-Apr-2025 21:06:14 Europe/Berlin] POST verileri: Array
+(
+    [full_name] => abc
+    [username] => abcd
+    [email] => abc@gmail.com
+    [password] => 123
+)
+
+[23-Apr-2025 21:06:14 Europe/Berlin] Form doğrulama hataları: Array
+(
+    [0] => Şifre en az 6 karakter olmalıdır
+)
+

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap - Casey</title>
+    <link rel="icon" type="image/png" href="kiliflogo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .auth-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .auth-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .submit-btn {
+            background: #947DAB;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .submit-btn:hover {
+            background: #694293;
+            transform: translateY(-2px);
+        }
+        .auth-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .auth-links a {
+            color: #947DAB;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+        #errorContainer {
+            display: none;
+            color: #ff5757;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #fff5f5;
+            border-radius: 5px;
+        }
+        #successContainer {
+            display: none;
+            color: #28a745;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #d4edda;
+            border-radius: 5px;
+        }
+        .logout-btn {
+            color: #ff5757 !important;
+        }
+        .logout-btn:hover {
+            color: #ff3333 !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html">casey</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Ana Sayfa</a></li>
+            <li><a href="urunler.html"><i class="fas fa-shopping-bag"></i> Ürünler</a></li>
+            <li id="ordersLink" style="display: none;"><a href="siparislerim.html"><i class="fas fa-shopping-cart"></i> Siparişlerim</a></li>
+            <li><a href="iletisim.html"><i class="fas fa-envelope"></i> İletişim</a></li>
+            <li id="cartLink" style="display: none;"><a href="sepet.html"><i class="fas fa-shopping-cart"></i> Sepetim</a></li>
+            <li id="loginLink"><a href="giris.html"><i class="fas fa-user"></i> Giriş Yap</a></li>
+            <li id="logoutLink" style="display: none;"><a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a></li>
+        </ul>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="auth-container">
+            <form id="loginForm" class="auth-form">
+                <h2 style="text-align: center; margin-bottom: 20px; color: #333;">Giriş Yap</h2>
+                <div id="errorContainer"></div>
+                <div id="successContainer"></div>
+                
+                <div class="form-group">
+                    <label for="email">E-posta</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-sign-in-alt"></i> Giriş Yap
+                </button>
+                <div class="auth-links">
+                    <p>Hesabınız yok mu? <a href="kayit.html">Kayıt Ol</a></p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script src="js/navbar.js"></script>
+    <script>
+        // Sayfa yüklendiğinde oturum kontrolü
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+        });
+
+        // Oturum durumunu kontrol et
+        function checkLoginStatus() {
+            fetch('check_session.php')
+            .then(response => response.json())
+            .then(data => {
+                if (data.logged_in) {
+                    updateNavbar(true);
+                } else {
+                    updateNavbar(false);
+                }
+            })
+            .catch(error => {
+                console.error('Oturum kontrolü hatası:', error);
+            });
+        }
+
+        // Navbar'ı güncelle
+        function updateNavbar(isLoggedIn) {
+            const loginLink = document.getElementById('loginLink');
+            const logoutLink = document.getElementById('logoutLink');
+            const cartLink = document.getElementById('cartLink');
+            const ordersLink = document.getElementById('ordersLink');
+
+            if (isLoggedIn) {
+                loginLink.style.display = 'none';
+                logoutLink.style.display = 'block';
+                cartLink.style.display = 'block';
+                ordersLink.style.display = 'block';
+            } else {
+                loginLink.style.display = 'block';
+                logoutLink.style.display = 'none';
+                cartLink.style.display = 'none';
+                ordersLink.style.display = 'none';
+            }
+        }
+
+        // Çıkış yapma işlemi
+        document.getElementById('logoutLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            fetch('logout.php')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = 'index.html';
+                }
+            })
+            .catch(error => {
+                console.error('Çıkış yapma hatası:', error);
+            });
+        });
+
+        // Giriş formu işlemi
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const errorContainer = document.getElementById('errorContainer');
+            const successContainer = document.getElementById('successContainer');
+
+            // Hata ve başarı mesajlarını temizle
+            errorContainer.style.display = 'none';
+            errorContainer.textContent = '';
+            successContainer.style.display = 'none';
+            successContainer.textContent = '';
+
+            const formData = new FormData(this);
+
+            fetch('login.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    successContainer.textContent = data.message;
+                    successContainer.style.display = 'block';
+                    updateNavbar(true);
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1000);
+                } else {
+                    errorContainer.textContent = data.message;
+                    errorContainer.style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Giriş hatası:', error);
+                errorContainer.textContent = 'Bir hata oluştu. Lütfen daha sonra tekrar deneyin.';
+                errorContainer.style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html> 
